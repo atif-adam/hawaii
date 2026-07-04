@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E3A4A">
+<title>Kaua‘i Trip · July 13–15</title>
+<style>
+  :root{ --ink:#0E3A4A; --teal:#1B7382; --sand:#FAF5EC; --line:#E6DFD1;
+    --chip:#E3EFF0; --chiptext:#0E5360; --muted:#4F6167; --star:#B5761A; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--sand);color:var(--ink);font-size:18px;line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+
+  header{position:relative;overflow:hidden;color:#fff;padding:64px 18px 48px;
+    background:linear-gradient(rgba(8,38,50,.55),rgba(8,38,50,.74)),
+      url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Hanalei_Bay_from_Wai%27oli_Beach_Park.JPG/1920px-Hanalei_Bay_from_Wai%27oli_Beach_Park.JPG') center 40%/cover no-repeat;}
+  .wrap{max-width:900px;margin:0 auto}
+  header h1{margin:0 0 8px;font-size:32px;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  header p{margin:0;color:#EAF4F6;font-size:16px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  header .cap{position:absolute;right:12px;bottom:9px;font-size:11px;color:rgba(255,255,255,.85);
+    text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(250,246,239,.96);
+    backdrop-filter:saturate(180%) blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px}
+  nav a{flex:1 1 auto;text-align:center;text-decoration:none;white-space:nowrap;
+    background:#fff;border:1.5px solid var(--line);color:var(--teal);font-weight:700;
+    font-size:15px;padding:11px 12px;border-radius:11px;min-height:44px;display:flex;align-items:center;justify-content:center}
+  nav a:active{background:#eef5f6}
+
+  main{padding:6px 18px 60px}
+  .hint{max-width:900px;margin:14px auto 0;color:var(--muted);font-size:15px}
+  section{max-width:900px;margin:0 auto;scroll-margin-top:140px}
+  h2{font-size:23px;margin:30px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--teal);color:var(--teal)}
+
+  /* image banner */
+  .ph{position:relative;height:150px;overflow:hidden;background:linear-gradient(140deg,#2C7C8D,#123C49)}
+  .ph::before{content:"";position:absolute;inset:0;z-index:0;background-size:150px 150px;background-repeat:repeat;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='150'%20height='150'%3E%3Cg%20fill='none'%20stroke='white'%20stroke-opacity='0.11'%20stroke-width='1.1'%3E%3Cpath%20d='M-10,28%20C40,10%20110,46%20160,28'/%3E%3Cpath%20d='M-10,58%20C40,40%20110,76%20160,58'/%3E%3Cpath%20d='M-10,88%20C40,70%20110,106%20160,88'/%3E%3Cpath%20d='M-10,118%20C40,100%20110,136%20160,118'/%3E%3C/g%3E%3C/svg%3E")}
+  .ph::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(120% 80% at 25% 0%,rgba(255,255,255,.16),transparent 60%)}
+  .ph.water{background:linear-gradient(140deg,#3E92A3,#17545F)}
+  .ph.green{background:linear-gradient(140deg,#5E9A72,#2C5540)}
+  .ph.earth{background:linear-gradient(140deg,#C1905F,#7A5230)}
+  .ph.warm{background:linear-gradient(140deg,#D98A5E,#9E4A2E)}
+  .ph .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent 55%);z-index:1}
+  .ph .nm{position:absolute;left:14px;bottom:11px;z-index:2;color:#fff;font-weight:800;font-size:19px;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:6px}
+  @media(min-width:620px){ .grid{grid-template-columns:1fr 1fr} }
+  @media(min-width:900px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 1px 3px rgba(14,58,74,.06),0 8px 18px rgba(14,58,74,.07)}
+  .body{padding:13px 15px 15px;display:flex;flex-direction:column;flex:1}
+  .titlerow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .titlerow h3{margin:0;font-size:18px;line-height:1.25}
+  .rating{white-space:nowrap;font-weight:800;font-size:15px}
+  .rating .star{color:var(--star)}
+  .loc{color:var(--muted);font-size:14.5px;margin:3px 0 8px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--chiptext)}
+  .chip.price{background:#EEF6EF;color:#2f6b3a}
+  .desc{font-size:15px;margin:0 0 4px}
+  .btns{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+  .btn{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:11px;border-radius:10px}
+  .btn.primary{background:var(--teal);color:#fff}
+  .btn.ghost{background:#fff;border:1.5px solid var(--teal);color:#12596c}
+
+  /* resort hero */
+  .hero{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:8px;
+    box-shadow:0 2px 6px rgba(14,58,74,.07),0 12px 26px rgba(14,58,74,.08)}
+  .hero .ph{height:190px}
+  .hero .nm{font-size:22px}
+  .hero .body{padding:16px 18px}
+  .hero h2{margin:0;border:none;padding:0;color:var(--ink);font-size:23px}
+  .amens{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media(min-width:620px){ .amens{grid-template-columns:1fr 1fr} }
+  .amen{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:11px 13px}
+  .amen b{display:block;font-size:15.5px}
+  .amen span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+
+  /* day cards */
+  .days{display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px}
+  @media(min-width:900px){ .days{grid-template-columns:1fr 1fr 1fr} }
+  .daycard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;
+    box-shadow:0 1px 3px rgba(14,58,74,.06),0 8px 18px rgba(14,58,74,.07)}
+  .daycard h3{margin:0 0 8px;font-size:18px}
+  .daycard p{margin:8px 0 0;font-size:14.5px}
+  .lbl{display:inline-block;min-width:78px;font-weight:800;color:var(--teal);text-transform:uppercase;font-size:11px;letter-spacing:.06em;vertical-align:baseline}
+
+  .top{display:inline-block;margin-top:14px;color:var(--teal);text-decoration:none;font-weight:700;font-size:15px}
+  footer{max-width:900px;margin:26px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+
+  @media(min-width:720px){ body{font-size:19px} nav a{flex:0 1 auto} section{scroll-margin-top:88px} }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <h1>Kaua‘i · July 13–15</h1>
+    <p>Grand Hyatt Kauai, Poipu (south shore). Distances are from the resort. Tap <b>Photos &amp; reviews</b> on any card to see it in Google Maps.</p>
+  </div>
+  <span class="cap">Hanalei Bay, north shore</span>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#resort">The resort</a>
+    <a href="#activities">Activities</a>
+    <a href="#treks">Treks</a>
+    <a href="#places">Places to visit</a>
+    <a href="#food">Food</a>
+    <a href="#plan">The plan</a>
+  </div>
+</nav>
+
+<main>
+  <p class="hint">Tap a heading above to jump to a section. Every card opens in Google Maps for live photos, reviews, and directions.</p>
+
+  <section id="resort">
+    <div class="hero">
+      <div class="ph resort"><div class="scrim"></div><div class="nm">Grand Hyatt Kauai</div></div>
+      <div class="body">
+        <div class="titlerow"><h2>Grand Hyatt Kauai</h2><span class="rating"><span class="star">★</span> 4.7</span></div>
+        <p class="loc">1571 Poipu Rd, Poipu · south shore</p>
+        <p class="desc">Fifty oceanfront acres. Multi-level pools with a lazy river and a 150-foot slide, a 1.5-acre saltwater lagoon with a sandy beach for the little ones, a spa, golf, and a twice-weekly luau. Enough on site to fill a day without driving.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Grand%20Hyatt%20Kauai%20Resort%20Koloa" target="_blank" rel="noopener">Directions</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Grand%20Hyatt%20Kauai%20Resort%20Koloa" target="_blank" rel="noopener">Photos &amp; reviews</a>
+        </div>
+        <div class="amens">
+        <div class="amen"><b>Pools</b><span>Multi-level pools joined by lava-rock river pools with waterfall caves. Open 24 hours; wristband from the pool desk.</span></div>
+        <div class="amen"><b>Waterslide</b><span>A 150-foot slide, riders 42 inches and up, roughly 9:00 to 6:00. The youngest will be too short, so the lagoon is their spot.</span></div>
+        <div class="amen"><b>Saltwater lagoon</b><span>A 1.5-acre lagoon with a sandy beach, calm and shallow. Best water for the little kids. “Sand” is coarse, so water shoes help.</span></div>
+        <div class="amen"><b>Adults-only pool (14+)</b><span>A quiet, elevated pool with cabanas and Captain’s Bar above it.</span></div>
+        <div class="amen"><b>The beach</b><span>Shipwreck Beach fronts the resort: scenic but rough and unguarded. Swim at the pools or Poipu Beach, 5 minutes away.</span></div>
+        <div class="amen"><b>Daily activities</b><span>Free drop-in lawn and pool games: slide races, limbo, water-balloon toss. With no kids’ club, this is the entertainment.</span></div>
+        <div class="amen"><b>Culture classes</b><span>Hands-on hula, ukulele, and lei-making at the cultural center. Good for the kids and grandparents together.</span></div>
+        <div class="amen"><b>Anara Spa &amp; gym</b><span>A 45,000 sq ft spa with sauna and a lap pool; a 24-hour gym and open-air yoga. Day passes available.</span></div>
+        <div class="amen"><b>Poipu Bay Golf</b><span>Championship oceanfront course next door, with lessons and rentals.</span></div>
+        <div class="amen"><b>Good to know</b><span>No kids’ club (sitter via concierge). Waterproof wristband keys, free parking, resort fee about $55/night. No pool lifeguards.</span></div>
+        </div>
+      </div>
+    </div>
+      <a class="top" href="#top">Back to top ↑</a>
+  </section>
+
+  <section id="activities">
+    <h2>Activities</h2>
+      <div class="grid">
+      <article class="card">
+        <div class="ph green"><div class="scrim"></div><div class="nm">Mountain tubing</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Mountain tubing</h3><span class="rating"><span class="star">★</span> 4.9</span></div>
+          <p class="loc">Kauai Backcountry, Lihue · 25 min</p>
+          <div class="chips"><span class="chip">Ages 5+, 43 in</span></div>
+          <p class="desc">Float old plantation canals and tunnels on a tube. Book ahead. One brief dark tunnel may spook a nervous kid.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Kauai%20Backcountry%20Adventures%20Lihue" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Kauai%20Backcountry%20Adventures%20Lihue" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph green"><div class="scrim"></div><div class="nm">Kauai Plantation Railway</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Kauai Plantation Railway</h3><span class="rating"><span class="star">★</span> 4.6</span></div>
+          <p class="loc">Kilohana, Lihue · 20 min</p>
+          <div class="chips"><span class="chip">All ages; toddler favorite</span></div>
+          <p class="desc">Narrated train through the old estate; feed the pigs and goats. Shorter hours Wednesday (to 2:00).</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Kauai%20Plantation%20Railway%20Kilohana%20Lihue" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Kauai%20Plantation%20Railway%20Kilohana%20Lihue" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph water"><div class="scrim"></div><div class="nm">Fern Grotto river cruise</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Fern Grotto river cruise</h3><span class="rating"><span class="star">★</span> 4.7</span></div>
+          <p class="loc">Wailua · 30 min</p>
+          <div class="chips"><span class="chip">All ages; grandparent-easy</span></div>
+          <p class="desc">A gentle Wailua River boat to a fern-hung grotto, with music. About 90 minutes. Closed weekends.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Smith%20Fern%20Grotto%20Wailua%20Marina%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Smith%20Fern%20Grotto%20Wailua%20Marina%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph warm"><div class="scrim"></div><div class="nm">Grand Hyatt luau</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Grand Hyatt luau</h3></div>
+          <p class="loc">At the resort</p>
+          <div class="chips"><span class="chip">All ages</span></div>
+          <p class="desc">Wednesday and Saturday, 5:30 to 8:00. Buffet, open bar, hula and fire, then a walk back to the room.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Grand%20Hyatt%20Kauai%20Luau" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Grand%20Hyatt%20Kauai%20Luau" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      </div>
+      <a class="top" href="#top">Back to top ↑</a>
+  </section>
+
+  <section id="treks">
+    <h2>Treks</h2>
+      <div class="grid">
+      <article class="card">
+        <div class="ph green"><div class="scrim"></div><div class="nm">Maha‘ulepu Heritage Trail</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Maha‘ulepu Heritage Trail</h3><span class="rating"><span class="star">★</span> 4.9</span></div>
+          <p class="loc">Poipu · 5 min</p>
+          <div class="chips"><span class="chip">Older kids; carrier for tots</span></div>
+          <p class="desc">A coastal cliff walk over sea caves and limestone. About 2 miles each way, flat, no shade. Bring water.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Mahaulepu%20Heritage%20Trail%20Koloa" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Mahaulepu%20Heritage%20Trail%20Koloa" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph green"><div class="scrim"></div><div class="nm">Sleeping Giant (Nounou)</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Sleeping Giant (Nounou)</h3></div>
+          <p class="loc">Wailua · 30 min</p>
+          <div class="chips"><span class="chip">Older kids &amp; adults</span></div>
+          <p class="desc">A switchback climb to a ridge lookout. About 1.8 miles each way, moderate, some scrambling near the top.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Nounou%20Mountain%20East%20Trailhead%20Wailua%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Nounou%20Mountain%20East%20Trailhead%20Wailua%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      </div>
+      <a class="top" href="#top">Back to top ↑</a>
+  </section>
+
+  <section id="places">
+    <h2>Places to visit</h2>
+      <div class="grid">
+      <article class="card">
+        <div class="ph water"><div class="scrim"></div><div class="nm">Poipu Beach Park</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Poipu Beach Park</h3><span class="rating"><span class="star">★</span> 4.8</span></div>
+          <p class="loc">Koloa · 5 min</p>
+          <div class="chips"><span class="chip">Great for all ages</span></div>
+          <p class="desc">Lifeguarded, with a calm keiki pool, turtles, and monk seals. The kids’ swim beach.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Poipu%20Beach%20Park%20Koloa" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Poipu%20Beach%20Park%20Koloa" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph water"><div class="scrim"></div><div class="nm">Spouting Horn</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Spouting Horn</h3><span class="rating"><span class="star">★</span> 4.5</span></div>
+          <p class="loc">Koloa · 10 min</p>
+          <div class="chips"><span class="chip">All ages; quick stop</span></div>
+          <p class="desc">A blowhole that jets seawater through lava. A short paved overlook with roadside vendors.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Spouting%20Horn%20Koloa%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Spouting%20Horn%20Koloa%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph earth"><div class="scrim"></div><div class="nm">Old Koloa Town</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Old Koloa Town</h3><span class="rating"><span class="star">★</span> 4.6</span></div>
+          <p class="loc">Koloa · 7 min</p>
+          <div class="chips"><span class="chip">All ages</span></div>
+          <p class="desc">Restored plantation storefronts, food trucks, and ice cream. An easy stroll.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Old%20Koloa%20Town%20Koloa" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Old%20Koloa%20Town%20Koloa" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph water"><div class="scrim"></div><div class="nm">Lydgate Beach Park</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Lydgate Beach Park</h3><span class="rating"><span class="star">★</span> 4.7</span></div>
+          <p class="loc">Wailua · 30 min</p>
+          <div class="chips"><span class="chip">Great for little kids</span></div>
+          <p class="desc">Rock-walled ocean pools and the large Kamalani playground. The safest kid swim on the east side.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Lydgate%20Beach%20Park%20Wailua%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Lydgate%20Beach%20Park%20Wailua%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph earth"><div class="scrim"></div><div class="nm">Waimea Canyon Lookout</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Waimea Canyon Lookout</h3><span class="rating"><span class="star">★</span> 4.9</span></div>
+          <p class="loc">Waimea · 55 min</p>
+          <div class="chips"><span class="chip">OK; long winding drive</span></div>
+          <p class="desc">The “Grand Canyon of the Pacific,” red gorge and waterfalls. A scenic drive. $10/car plus $5/person.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Waimea%20Canyon%20Lookout%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Waimea%20Canyon%20Lookout%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph water"><div class="scrim"></div><div class="nm">Hanalei Bay</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Hanalei Bay</h3><span class="rating"><span class="star">★</span> 4.8</span></div>
+          <p class="loc">Hanalei · 1 hr 15</p>
+          <div class="chips"><span class="chip">Older kids; calm in summer</span></div>
+          <p class="desc">A two-mile crescent under green cliffs, with a pier, lifeguarded. A whole-day trip.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Hanalei%20Bay%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hanalei%20Bay%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph water"><div class="scrim"></div><div class="nm">Anini Beach</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Anini Beach</h3><span class="rating"><span class="star">★</span> 4.7</span></div>
+          <p class="loc">Kilauea · 1 hr 5</p>
+          <div class="chips"><span class="chip">Great for little kids</span></div>
+          <p class="desc">A long reef keeps the water shallow and calm; gentle snorkeling with turtles. No lifeguard.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Anini%20Beach%20Park%20Kilauea%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Anini%20Beach%20Park%20Kilauea%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      </div>
+      <a class="top" href="#top">Back to top ↑</a>
+  </section>
+
+  <section id="food">
+    <h2>Food</h2>
+      <div class="grid">
+      <article class="card">
+        <div class="ph warm"><div class="scrim"></div><div class="nm">Grand Hyatt dining</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Grand Hyatt dining</h3><span class="rating"><span class="star">★</span> 4.7</span></div>
+          <p class="loc">At the resort</p>
+          <div class="chips"><span class="chip price">$$$</span><span class="chip">All ages</span></div>
+          <p class="desc">Ilima Terrace breakfast buffet, Hale Nalu poolside lunch, and Tidepools for a seafood dinner over the koi lagoon.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Tidepools%20Restaurant%20Grand%20Hyatt%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Tidepools%20Restaurant%20Grand%20Hyatt%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph warm"><div class="scrim"></div><div class="nm">Puka Dog</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Puka Dog</h3><span class="rating"><span class="star">★</span> 4.4</span></div>
+          <p class="loc">Poipu · 5 min</p>
+          <div class="chips"><span class="chip price">$</span><span class="chip">Kid favorite</span></div>
+          <p class="desc">Hawaiian hot dogs with tropical relishes; a veggie dog too. Grab-and-go by Poipu Beach. Long lines.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Puka%20Dog%20Poipu%20Koloa" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Puka%20Dog%20Poipu%20Koloa" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph warm"><div class="scrim"></div><div class="nm">Brennecke’s Beach Broiler</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Brennecke’s Beach Broiler</h3><span class="rating"><span class="star">★</span> 4.3</span></div>
+          <p class="loc">Poipu · 5 min</p>
+          <div class="chips"><span class="chip price">$$</span><span class="chip">Family-friendly</span></div>
+          <p class="desc">Casual seafood and burgers over Poipu Beach. Reserve. Also does group catering.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Brennecke's%20Beach%20Broiler%20Poipu" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Brennecke's%20Beach%20Broiler%20Poipu" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph warm"><div class="scrim"></div><div class="nm">Keoki’s Paradise</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Keoki’s Paradise</h3><span class="rating"><span class="star">★</span> 4.4</span></div>
+          <p class="loc">Poipu · 5 min</p>
+          <div class="chips"><span class="chip price">$$</span><span class="chip">Family-friendly; kids under 6 free</span></div>
+          <p class="desc">Open-air Hawaiian with live music. Big-table friendly.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Keoki's%20Paradise%20Poipu%20Koloa" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Keoki's%20Paradise%20Poipu%20Koloa" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph warm"><div class="scrim"></div><div class="nm">The Beach House</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>The Beach House</h3><span class="rating"><span class="star">★</span> 4.4</span></div>
+          <p class="loc">Lawai · 7 min</p>
+          <div class="chips"><span class="chip price">$$$</span><span class="chip">Kids OK; lawn seating</span></div>
+          <p class="desc">Oceanfront sunset dining and island seafood. Reserve weeks ahead for a sunset table.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Beach%20House%20Restaurant%20Lawai%20Kauai" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Beach%20House%20Restaurant%20Lawai%20Kauai" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph warm"><div class="scrim"></div><div class="nm">Merriman’s Kauai</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Merriman’s Kauai</h3><span class="rating"><span class="star">★</span> 4.4</span></div>
+          <p class="loc">Kukui‘ula · 5 min</p>
+          <div class="chips"><span class="chip price">$$$</span><span class="chip">Better for adults</span></div>
+          <p class="desc">Farm-to-table Hawaii Regional. Dinner only, from 5:00. Reserve.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Merriman's%20Kauai%20Kukuiula%20Koloa" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Merriman's%20Kauai%20Kukuiula%20Koloa" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph warm"><div class="scrim"></div><div class="nm">Plantation House by Gaylord’s</div></div>
+        <div class="body">
+          <div class="titlerow"><h3>Plantation House by Gaylord’s</h3><span class="rating"><span class="star">★</span> 4.5</span></div>
+          <p class="loc">Kilohana, Lihue · 20 min</p>
+          <div class="chips"><span class="chip price">$$$</span><span class="chip">Family-friendly</span></div>
+          <p class="desc">Courtyard lunch at Kilohana with keiki and vegetarian menus. A good adventure-day stop. Closed Sunday.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Gaylord's%20Kilohana%20Plantation%20Lihue" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Gaylord's%20Kilohana%20Plantation%20Lihue" target="_blank" rel="noopener">Photos &amp; reviews</a>
+          </div>
+        </div>
+      </article>
+      </div>
+      <a class="top" href="#top">Back to top ↑</a>
+  </section>
+
+  <section id="plan">
+    <h2>A rough plan for each day</h2>
+    <div class="days">
+        <article class="daycard">
+          <h3>Monday, July 13</h3>
+          <p><span class="lbl">Everyone</span>Resort pools and the saltwater lagoon, then Poipu Beach in the afternoon.</p>
+          <p><span class="lbl">Optional</span>None. Everyone is still adjusting.</p>
+          <p><span class="lbl">Notes</span>Low ambition by design. You land Sunday on East Coast time. Easy dinner nearby, Keoki’s or Brennecke’s.</p>
+        </article>
+        <article class="daycard">
+          <h3>Tuesday, July 14</h3>
+          <p><span class="lbl">Everyone</span>Adventure day. Plantation Railway at Kilohana for all ages, or the pool for the littles and grandparents. Everyone meets at Kilohana for lunch.</p>
+          <p><span class="lbl">Optional</span>Mountain tubing for the 5-and-up cousins (Lihue; ages 5+, 43 in).</p>
+          <p><span class="lbl">Notes</span>Your one production day. Keep the driving here so Monday and Wednesday stay loose. Dinner out, Beach House or Merriman’s.</p>
+        </article>
+        <article class="daycard">
+          <h3>Wednesday, July 15</h3>
+          <p><span class="lbl">Everyone</span>Pick a direction: a south day (pool, Poipu, Maha‘ulepu) or a north-shore day (Hanalei and Anini).</p>
+          <p><span class="lbl">Optional</span>Maha‘ulepu trail or Sleeping Giant for able adults and older kids, if you stay south or east.</p>
+          <p><span class="lbl">Notes</span>Grand Hyatt luau in the evening, Wednesday only, then walk back. Pack tonight; Thursday is a noon flight.</p>
+        </article>
+    </div>
+      <a class="top" href="#top">Back to top ↑</a>
+  </section>
+
+  <footer class="wrap">
+    Ratings and prices from Google. Distances are approximate and midday runs slower on the one main road. Confirm hours, and book tubing and the luau ahead. “Kids” fit is a quick guide for ages 3 to 8.
+    <br><br>Hero photo: Hanalei Bay by Greg O’Shea, <a href="https://commons.wikimedia.org/wiki/File:Hanalei_Bay_from_Wai%27oli_Beach_Park.JPG" style="color:inherit">CC BY 2.5, via Wikimedia Commons</a>. Every card’s Photos button opens Google Maps for current, real photos and reviews.
+  </footer>
+</main>
+
+</body>
+</html>
